@@ -384,7 +384,7 @@ func TestTransientHTTPStatusRetry(t *testing.T) {
 		var attempts atomic.Int32
 		client := newConcurrencyTestClient(t, 5, func(_ *http.Request, payload ApiRequestPayload) (*http.Response, error) {
 			if payload.Method == "apiinfo.version" {
-					return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
+				return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
 			}
 			attempts.Add(1)
 			return jsonHTTPResponse(503, `{"error":"upstream"}`), nil
@@ -402,7 +402,7 @@ func TestTransientHTTPStatusRetry(t *testing.T) {
 		var attempts atomic.Int32
 		client := newConcurrencyTestClient(t, 5, func(_ *http.Request, payload ApiRequestPayload) (*http.Response, error) {
 			if payload.Method == "apiinfo.version" {
-					return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
+				return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
 			}
 			attempts.Add(1)
 			return jsonHTTPResponse(502, `{"error":"bad gateway"}`), nil
@@ -417,7 +417,7 @@ func TestTransientHTTPStatusRetry(t *testing.T) {
 		var attempts atomic.Int32
 		client := newConcurrencyTestClient(t, 5, func(_ *http.Request, payload ApiRequestPayload) (*http.Response, error) {
 			if payload.Method == "apiinfo.version" {
-					return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
+				return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
 			}
 			attempts.Add(1)
 			return jsonHTTPResponse(400, `{"error":"bad request"}`), nil
@@ -434,7 +434,7 @@ func TestRetrySleepAndSemaphoreQueueRespectContextCancellation(t *testing.T) {
 		var calls atomic.Int32
 		client := newConcurrencyTestClient(t, 5, func(_ *http.Request, payload ApiRequestPayload) (*http.Response, error) {
 			if payload.Method == "apiinfo.version" {
-					return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
+				return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
 			}
 			calls.Add(1)
 			return jsonHTTPResponse(503, `{"error":"busy"}`), nil
@@ -466,7 +466,7 @@ func TestRetrySleepAndSemaphoreQueueRespectContextCancellation(t *testing.T) {
 
 		client := newConcurrencyTestClient(t, 1, func(req *http.Request, payload ApiRequestPayload) (*http.Response, error) {
 			if payload.Method == "apiinfo.version" {
-					return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
+				return jsonHTTPResponse(200, `{"result":"7.0.0"}`), nil
 			}
 			if itemCalls.Add(1) == 1 {
 				close(firstStarted)
